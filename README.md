@@ -96,18 +96,23 @@ Form login dan registrasi memakai validasi inline berbahasa Indonesia. Form regi
 | `npm run lint` | Menjalankan oxlint |
 | `npm test` | Menjalankan unit test validasi |
 
-## Checklist screenshot
+## Screenshot
 
-Ambil screenshot secara manual. Folder `screenshots/` sengaja tidak dibuat di repositori.
+Semua screenshot (1536×930) tersedia di folder `screenshot/`. Terminal yang menjalankan `npm run dev` terlihat di kiri dan jendela Chrome di kanan. Nilai token pada screenshot DevTools disamarkan sebagai `[disamarkan]`.
 
-**Syarat wajib:** terminal yang menjalankan `npm run dev` harus terlihat di setiap screenshot browser.
-
-1. Halaman login sebelum masuk.
-2. Halaman register kosong setelah klik Daftar, memperlihatkan pesan validasi inline termasuk `alamat.kota`.
-3. Halaman daftar ternak setelah login sebagai user, memperlihatkan data seed dan tidak ada tombol Hapus.
-4. Form tambah ternak dengan field kandang bersarang dan pilihan ras; sertakan validasi `beratKG` 0 atau `kandang.kode` kosong.
-5. Halaman detail ternak lengkap dengan data ras dan asal daerah.
-6. Form ubah ternak terisi data lama, lalu halaman detail setelah perubahan tersimpan.
-7. Login sebagai admin: tombol Hapus terlihat di daftar/detail, konfirmasi hapus, dan daftar setelah data terhapus.
-8. DevTools: `localStorage` menampilkan key `paw2_token` dan tab Network menampilkan header request `Authorization: Bearer ...`; samarkan nilai token pada screenshot.
-9. Akses `/ternak` tanpa token diarahkan ke `/login`.
+1. `01-login.png` — Halaman login sebelum masuk.
+2. `02-register-validasi.png` — Halaman register dengan pesan validasi inline, termasuk `alamat.kota`.
+3. `03-daftar-ternak-user.png` — Daftar ternak setelah login sebagai user; tombol Hapus tidak tersedia.
+4. `04-form-tambah-ternak.png` — Form tambah ternak dengan field kandang bersarang dan pilihan ras.
+5. `05-form-tambah-validasi.png` — Validasi form tambah ternak untuk `beratKG` dan `kandang.kode`.
+6. `06-detail-ternak.png` — Detail ternak lengkap dengan data ras dan asal daerah.
+7. `07-form-ubah-ternak.png` — Form ubah ternak terisi data lama.
+8. `08-detail-setelah-ubah.png` — Detail ternak setelah perubahan tersimpan.
+9. `09-daftar-admin.png` — Daftar ternak sebagai admin; tombol Hapus terlihat.
+10. `10-detail-admin.png` — Detail ternak sebagai admin dengan tombol Hapus.
+11. `11-konfirmasi-hapus.png` — Dialog konfirmasi hapus ternak.
+12. `12-daftar-setelah-hapus.png` — Daftar setelah ternak dihapus beserta pesan sukses.
+13. `13-devtools-localstorage.png` — DevTools Application: `localStorage` key `paw2_token` dengan nilai disamarkan.
+14. `14-devtools-network.png` — DevTools Network: request dengan header `Authorization: Bearer [disamarkan]`.
+15. `15-redirect-tanpa-token.png` — Akses `/ternak` tanpa token dialihkan ke `/login`.
+16. `16-halaman-404.png` — Halaman 404 untuk alamat yang tidak tersedia.
