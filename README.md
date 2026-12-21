@@ -3,11 +3,11 @@
 Frontend React + Vite untuk Kuis 2, Kuis 3, dan Tugas 4 Praktikum Pemrograman Web (PAW) II.
 
 - Nama: Fellisa Anastasya
-- NIM: 2428240094
+- NPM: 2428240094
 - Kelas: SI5B
 - Topik: 26 Peternakan
 
-Frontend ini memakai API backend Peternakan di `C:/Users/muhri/orca/uts_paw2_2428240094` dengan autentikasi JWT Bearer dan role `user`/`admin`.
+Frontend ini memakai API backend Peternakan di `C:/uts_paw2_2428240094` dengan autentikasi JWT Bearer dan role `user`/`admin`.
 
 ## Teknologi
 
