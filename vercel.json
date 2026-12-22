@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/api/",
+      "destination": "https://backend-2428240094.vercel.app/"
+    },
+    {
+      "source": "/api/:path*",
+      "destination": "https://backend-2428240094.vercel.app/:path*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

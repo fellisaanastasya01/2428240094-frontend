@@ -7,7 +7,10 @@ Frontend React + Vite untuk Kuis 2, Kuis 3, dan Tugas 4 Praktikum Pemrograman We
 - Kelas: SI5B
 - Topik: 26 Peternakan
 
-Frontend ini memakai API backend Peternakan dengan autentikasi JWT Bearer dan role `user`/`admin`. Kode sumber backend ada di folder `uts_paw2_2428240094` (mis. `D:/uts_paw2_2428240094`) dan dijalankan lokal di `http://localhost:3001`.
+Frontend ini memakai API backend Peternakan dengan autentikasi JWT Bearer dan role `user`/`admin`. Kode sumber backend ada di repo `uts_paw2_2428240094` (lokal: `D:/uts_paw2_2428240094`).
+
+- Frontend produksi: https://2428240094-frontend.vercel.app
+- Backend produksi: https://backend-2428240094.vercel.app
 
 ## Teknologi
 
@@ -21,7 +24,7 @@ Frontend ini memakai API backend Peternakan dengan autentikasi JWT Bearer dan ro
 
 ### 1. Backend
 
-Deployment backend Vercel `https://backend-peternakan.vercel.app` sudah tidak tersedia (membalas 404 `DEPLOYMENT_NOT_FOUND`), jadi frontend memakai backend lokal di `http://localhost:3001` melalui proxy Vite.
+Backend produksi ada di `https://backend-2428240094.vercel.app`. Untuk pengembangan lokal, frontend memakai backend lokal di `http://localhost:3001` melalui proxy Vite — pastikan backend sudah dijalankan sebelum login.
 
 Jalankan backend dari folder `uts_paw2_2428240094` (mis. `D:/uts_paw2_2428240094`):
 
@@ -56,7 +59,27 @@ Isi `.env.example`:
 
 File `.env`, `node_modules`, dan `dist` diabaikan git.
 
-Untuk deploy frontend (mis. ke Vercel), proxy `/api` tidak ikut ter-deploy sehingga `VITE_API_BASE_URL` harus diisi URL absolut backend yang aktif (contoh `https://backend-anda.vercel.app`) dan backend tersebut harus di-deploy tersendiri.
+## Deploy ke Vercel
+
+Kedua aplikasi sudah ter-deploy dan saling terhubung:
+
+| Aplikasi | URL |
+|---|---|
+| Frontend | https://2428240094-frontend.vercel.app |
+| Backend | https://backend-2428240094.vercel.app |
+
+`vercel.json` di folder ini mengatur dua rewrite:
+
+1. `/api/` dan `/api/:path*` diteruskan ke `https://backend-2428240094.vercel.app/...`, sehingga di produksi Axios tetap memakai `VITE_API_BASE_URL=/api` (same-origin, tanpa perlu CORS).
+2. `/(.*)` ke `/index.html` (fallback SPA), supaya rute seperti `/login` dan `/ternak/:id` tetap terbuka saat reload atau dibuka langsung.
+
+Jika URL backend berubah, ganti tujuan rewrite `/api/` dan `/api/:path*` di `vercel.json` lalu deploy ulang. Alternatifnya, isi `VITE_API_BASE_URL` dengan URL absolut backend saat build (backend sudah mengizinkan CORS).
+
+```bash
+vercel deploy --prod
+```
+
+Backend di-deploy terpisah dari repo `uts_paw2_2428240094` (lihat README repo tersebut).
 
 ## Akun demo
 
