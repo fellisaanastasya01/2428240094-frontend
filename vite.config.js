@@ -3,12 +3,15 @@ import { defineConfig, loadEnv } from 'vite'
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
+  const proxyTarget = (
+    env.VITE_PROXY_TARGET || 'https://backend-peternakan.vercel.app'
+  ).replace(/\/+$/, '')
   return {
     plugins: [react()],
     server: {
       proxy: {
         '/api': {
-          target: env.VITE_PROXY_TARGET || 'https://backend-peternakan.vercel.app',
+          target: proxyTarget,
           changeOrigin: true,
           rewrite: (path) => path.replace(/^\/api/, ''),
         },
