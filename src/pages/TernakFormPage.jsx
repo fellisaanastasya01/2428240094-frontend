@@ -1,8 +1,14 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { ambilRas, ambilTernakById, buatTernak, ubahTernak } from '../api'
+import {
+  ambilRas,
+  ambilTernakById,
+  buatRas,
+  buatTernak,
+  ubahTernak,
+} from '../api'
 import { pesanError } from '../lib/errors'
-import { validateTernak } from '../lib/validation'
+import { RAS_BARU, validateRasBaru, validateTernak } from '../lib/validation'
 
 const formAwal = {
   kodeTernak: '',
@@ -27,6 +33,18 @@ function FormTernak({ id }) {
   const [errors, setErrors] = useState({})
   const [error, setError] = useState('')
   const [proses, setProses] = useState(false)
+  const [rasBaruTerbuka, setRasBaruTerbuka] = useState(false)
+  const [rasBaru, setRasBaru] = useState({ nama: '', asalDaerah: '' })
+  const [rasBaruErrors, setRasBaruErrors] = useState({})
+  const [rasBaruError, setRasBaruError] = useState('')
+  const [rasBaruProses, setRasBaruProses] = useState(false)
+  const [rasSebelumnya, setRasSebelumnya] = useState('')
+  const [infoRas, setInfoRas] = useState('')
+  const inputRasNamaRef = useRef(null)
+
+  useEffect(() => {
+    if (rasBaruTerbuka) inputRasNamaRef.current?.focus()
+  }, [rasBaruTerbuka])
 
   useEffect(() => {
     let aktif = true
@@ -63,6 +81,24 @@ function FormTernak({ id }) {
 
   const ubah = (event) => {
     const { name, value } = event.target
+    if (name === 'ras') {
+      if (value === RAS_BARU) {
+        setRasSebelumnya(form.ras === RAS_BARU ? '' : form.ras)
+        setRasBaru({ nama: '', asalDaerah: '' })
+        setRasBaruErrors({})
+        setRasBaruError('')
+        setInfoRas('')
+        setRasBaruTerbuka(true)
+        setForm((sebelumnya) => ({ ...sebelumnya, ras: RAS_BARU }))
+        return
+      }
+      setRasBaruTerbuka(false)
+      setRasBaruErrors({})
+      setRasBaruError('')
+      setInfoRas('')
+      setForm((sebelumnya) => ({ ...sebelumnya, ras: value }))
+      return
+    }
     if (name.startsWith('kandang.')) {
       const field = name.slice('kandang.'.length)
       setForm((sebelumnya) => ({
@@ -72,6 +108,55 @@ function FormTernak({ id }) {
       return
     }
     setForm((sebelumnya) => ({ ...sebelumnya, [name]: value }))
+  }
+
+  const ubahRasBaru = (event) => {
+    const { name, value } = event.target
+    setRasBaru((sebelumnya) => ({ ...sebelumnya, [name]: value }))
+    if (rasBaruErrors[name]) {
+      setRasBaruErrors((sebelumnya) => ({ ...sebelumnya, [name]: '' }))
+    }
+  }
+
+  const batalRasBaru = () => {
+    setRasBaruTerbuka(false)
+    setRasBaru({ nama: '', asalDaerah: '' })
+    setRasBaruErrors({})
+    setRasBaruError('')
+    setForm((sebelumnya) => ({ ...sebelumnya, ras: rasSebelumnya }))
+  }
+
+  const simpanRasBaru = async () => {
+    const hasil = validateRasBaru(rasBaru)
+    setRasBaruErrors(hasil)
+    if (Object.keys(hasil).length > 0) return
+
+    setRasBaruError('')
+    setRasBaruProses(true)
+    try {
+      const baru = await buatRas({
+        nama: rasBaru.nama.trim(),
+        asalDaerah: rasBaru.asalDaerah.trim(),
+      })
+      setRasList((daftar) =>
+        [...daftar, baru].sort((a, b) => a.nama.localeCompare(b.nama, 'id')),
+      )
+      setForm((sebelumnya) => ({ ...sebelumnya, ras: baru._id }))
+      setRasBaruTerbuka(false)
+      setRasBaru({ nama: '', asalDaerah: '' })
+      setRasBaruErrors({})
+      setInfoRas(`Ras "${baru.nama}" berhasil ditambahkan dan dipilih.`)
+    } catch (err) {
+      setRasBaruError(pesanError(err))
+    } finally {
+      setRasBaruProses(false)
+    }
+  }
+
+  const enterRasBaru = (event) => {
+    if (event.key !== 'Enter') return
+    event.preventDefault()
+    if (!rasBaruProses) simpanRasBaru()
   }
 
   const kirim = async (event) => {
@@ -234,6 +319,7 @@ function FormTernak({ id }) {
               <option value="sehat">Sehat</option>
               <option value="dirawat">Dirawat</option>
               <option value="sakit">Sakit</option>
+              <option value="mati">Mati</option>
             </select>
             {errors.status && (
               <p id="ternak-status-error" className="field-error">
@@ -259,11 +345,106 @@ function FormTernak({ id }) {
                   {ras.nama} — {ras.asalDaerah}
                 </option>
               ))}
+              <option value={RAS_BARU}>Tambah ras</option>
             </select>
             {errors.ras && (
               <p id="ternak-ras-error" className="field-error">
                 {errors.ras}
               </p>
+            )}
+            {infoRas && (
+              <p className="field-info" role="status">
+                {infoRas}
+              </p>
+            )}
+
+            {rasBaruTerbuka && (
+              <fieldset
+                className="form-fieldset ras-baru"
+                onKeyDown={enterRasBaru}
+              >
+                <legend>Ras baru</legend>
+                <p className="field-hint">
+                  Isi nama dan asal daerah ras baru, lalu simpan. Ras baru
+                  langsung terpilih pada ternak ini.
+                </p>
+                <div className="form-grid">
+                  <div className="field">
+                    <label htmlFor="ras-baru-nama">Nama ras</label>
+                    <input
+                      ref={inputRasNamaRef}
+                      id="ras-baru-nama"
+                      name="nama"
+                      type="text"
+                      value={rasBaru.nama}
+                      onChange={ubahRasBaru}
+                      aria-invalid={Boolean(rasBaruErrors.nama)}
+                      aria-describedby={
+                        rasBaruErrors.nama ? 'ras-baru-nama-error' : undefined
+                      }
+                      placeholder="Contoh: Sapi Limosin"
+                      required
+                    />
+                    {rasBaruErrors.nama && (
+                      <p id="ras-baru-nama-error" className="field-error">
+                        {rasBaruErrors.nama}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="field">
+                    <label htmlFor="ras-baru-asalDaerah">Asal daerah</label>
+                    <input
+                      id="ras-baru-asalDaerah"
+                      name="asalDaerah"
+                      type="text"
+                      value={rasBaru.asalDaerah}
+                      onChange={ubahRasBaru}
+                      aria-invalid={Boolean(rasBaruErrors.asalDaerah)}
+                      aria-describedby={
+                        rasBaruErrors.asalDaerah
+                          ? 'ras-baru-asalDaerah-error'
+                          : undefined
+                      }
+                      placeholder="Contoh: Jawa Timur"
+                      required
+                    />
+                    {rasBaruErrors.asalDaerah && (
+                      <p
+                        id="ras-baru-asalDaerah-error"
+                        className="field-error"
+                      >
+                        {rasBaruErrors.asalDaerah}
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                {rasBaruError && (
+                  <p className="alert alert-error" role="alert">
+                    {rasBaruError}
+                  </p>
+                )}
+
+                <div className="ras-baru-actions">
+                  <button
+                    type="button"
+                    className="btn btn-primary btn-sm"
+                    onClick={simpanRasBaru}
+                    disabled={rasBaruProses}
+                  >
+                    {rasBaruProses ? 'Menyimpan ras...' : 'Simpan ras'}
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-ghost btn-sm"
+                    onClick={batalRasBaru}
+                    disabled={rasBaruProses}
+                  >
+                    Batal
+                  </button>
+                </div>
+              </fieldset>
             )}
           </div>
         </div>

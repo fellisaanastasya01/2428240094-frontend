@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { validateLogin, validateRegister, validateTernak } from './validation.js'
+import { validateLogin, validateRegister, validateRasBaru, validateTernak } from './validation.js'
 
 const registerValid = {
   nama: 'Fellisa Anastasya',
@@ -82,4 +82,29 @@ test('validateTernak: kandang.lokasi kosong ditandai', () => {
     kandang: { ...ternakValid.kandang, lokasi: '' },
   })
   assert.ok(errors['kandang.lokasi'])
+})
+
+test('validateTernak: status mati diterima', () => {
+  assert.deepEqual(validateTernak({ ...ternakValid, status: 'mati' }), {})
+})
+
+test('validateTernak: status di luar daftar ditolak', () => {
+  const errors = validateTernak({ ...ternakValid, status: 'hilang' })
+  assert.ok(errors.status)
+})
+
+test('validateTernak: ras belum selesai ditambahkan ditandai', () => {
+  const errors = validateTernak({ ...ternakValid, ras: '__ras_baru__' })
+  assert.ok(errors.ras)
+})
+
+test('validateRasBaru: nama dan asal daerah wajib diisi', () => {
+  const kosong = validateRasBaru({ nama: '  ', asalDaerah: '' })
+  assert.ok(kosong.nama)
+  assert.ok(kosong.asalDaerah)
+
+  assert.deepEqual(
+    validateRasBaru({ nama: 'Sapi Limosin', asalDaerah: 'Jawa Timur' }),
+    {},
+  )
 })

@@ -1,6 +1,8 @@
 const POLA_EMAIL = /^\S+@\S+\.\S+$/
 const POLA_KODE_POS = /^\d{5}$/
-const STATUS_TERNAK = ['sehat', 'dirawat', 'sakit']
+const STATUS_TERNAK = ['sehat', 'dirawat', 'sakit', 'mati']
+
+export const RAS_BARU = '__ras_baru__'
 
 const teks = (nilai) => String(nilai ?? '').trim()
 
@@ -102,7 +104,7 @@ export function validateTernak(data = {}) {
   }
 
   if (!STATUS_TERNAK.includes(data.status)) {
-    errors.status = 'Status ternak harus sehat, dirawat, atau sakit.'
+    errors.status = 'Status ternak harus sehat, dirawat, sakit, atau mati.'
   }
 
   if (!kodeKandang) {
@@ -114,6 +116,23 @@ export function validateTernak(data = {}) {
 
   if (!ras) {
     errors.ras = 'Ras wajib dipilih.'
+  } else if (ras === RAS_BARU) {
+    errors.ras = 'Selesaikan penambahan ras baru atau pilih ras yang sudah ada.'
+  }
+
+  return errors
+}
+
+export function validateRasBaru(data = {}) {
+  const errors = {}
+  const nama = teks(data.nama)
+  const asalDaerah = teks(data.asalDaerah)
+
+  if (!nama) {
+    errors.nama = 'Nama ras wajib diisi.'
+  }
+  if (!asalDaerah) {
+    errors.asalDaerah = 'Asal daerah wajib diisi.'
   }
 
   return errors

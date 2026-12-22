@@ -462,6 +462,37 @@ button {
   border-radius: 999px;
 }
 
+.form-fieldset.ras-baru {
+  margin-top: 0.9rem;
+  background: var(--latar-lembut);
+}
+
+.ras-baru .field-hint {
+  margin: 0 0 0.9rem;
+  color: var(--teks-lembut);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.ras-baru .alert {
+  margin: 0.9rem 0 0;
+}
+
+.ras-baru-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.95rem;
+}
+
+.field-info {
+  margin: 0;
+  color: var(--sukses);
+  font-size: 0.81rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
 .form-actions {
   display: flex;
   flex-wrap: wrap;
@@ -590,7 +621,8 @@ tbody tr:hover {
 
 .status-sehat::before,
 .status-dirawat::before,
-.status-sakit::before {
+.status-sakit::before,
+.status-mati::before {
   content: '';
   flex: 0 0 auto;
   width: 0.42rem;
@@ -612,6 +644,11 @@ tbody tr:hover {
 .status-sakit {
   color: #a61b1b;
   background: #fde8e7;
+}
+
+.status-mati {
+  color: #46566b;
+  background: #e7edf4;
 }
 
 .role-admin {

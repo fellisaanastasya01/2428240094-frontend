@@ -104,6 +104,7 @@ export default function TernakListPage() {
             <option value="sehat">Sehat</option>
             <option value="dirawat">Dirawat</option>
             <option value="sakit">Sakit</option>
+            <option value="mati">Mati</option>
           </select>
         </div>
 

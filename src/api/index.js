@@ -56,6 +56,11 @@ export async function ambilRas() {
   return response.data
 }
 
+export async function buatRas(payload) {
+  const response = await client.post('/ras', payload)
+  return response.data.data
+}
+
 export async function ambilTernak(params) {
   const response = await client.get('/ternak', { params })
   return response.data
