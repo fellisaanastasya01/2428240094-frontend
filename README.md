@@ -7,7 +7,7 @@ Frontend React + Vite untuk Kuis 2, Kuis 3, dan Tugas 4 Praktikum Pemrograman We
 - Kelas: SI5B
 - Topik: 26 Peternakan
 
-Frontend ini memakai API backend Peternakan di `C:/uts_paw2_2428240094` dengan autentikasi JWT Bearer dan role `user`/`admin`.
+Frontend ini memakai API backend Peternakan di `https://backend-peternakan.vercel.app` dengan autentikasi JWT Bearer dan role `user`/`admin`. Kode sumber backend ada di `C:/uts_paw2_2428240094`.
 
 ## Teknologi
 
@@ -19,9 +19,11 @@ Frontend ini memakai API backend Peternakan di `C:/uts_paw2_2428240094` dengan a
 
 ## Menjalankan aplikasi
 
-### 1. Jalankan backend terlebih dahulu
+### 1. Backend
 
-Dari folder backend `uts_paw2_2428240094`:
+Frontend terhubung ke backend Vercel `https://backend-peternakan.vercel.app` melalui proxy Vite. Tidak perlu menjalankan backend lokal.
+
+Bila ingin memakai backend lokal dari folder `uts_paw2_2428240094`:
 
 ```bash
 npm install
@@ -30,7 +32,7 @@ npm run seed
 npm start
 ```
 
-Pastikan MongoDB tersedia dan backend berjalan di `http://localhost:3001`. Seed membuat 3 ras, 5 ternak, dan 2 akun demo.
+Pastikan MongoDB tersedia, backend berjalan di `http://localhost:3001`, lalu ubah `VITE_PROXY_TARGET` di `.env` menjadi `http://localhost:3001`. Seed membuat 3 ras, 5 ternak, dan 2 akun demo.
 
 ### 2. Jalankan frontend
 
@@ -49,7 +51,7 @@ Isi `.env.example`:
 | Variabel | Nilai default | Keterangan |
 |---|---|---|
 | `VITE_API_BASE_URL` | `/api` | Base URL Axios; `/api` diteruskan proxy Vite ke backend |
-| `VITE_PROXY_TARGET` | `http://localhost:3001` | Target proxy pengembangan Vite |
+| `VITE_PROXY_TARGET` | `https://backend-peternakan.vercel.app` | Target proxy pengembangan Vite ke backend Vercel |
 | `VITE_API_KEY` | kosong | Opsional; isi bila backend mengaktifkan `API_KEY` |
 
 File `.env`, `node_modules`, dan `dist` diabaikan git.

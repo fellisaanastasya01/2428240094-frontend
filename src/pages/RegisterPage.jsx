@@ -69,7 +69,7 @@ export default function RegisterPage() {
   return (
     <main className="auth-shell">
       <section className="auth-card auth-card-wide">
-        <p className="auth-kicker">PAW II · Topik 26 Peternakan</p>
+        <p className="auth-kicker">PAW II · Topik 26 Peternakan · 2428240094</p>
         <h1 className="auth-title">Daftar Akun</h1>
         <p className="auth-subtitle">
           Buat akun baru. Akun baru selalu memiliki role user.

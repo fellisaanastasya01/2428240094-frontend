@@ -2,9 +2,12 @@ import axios from 'axios'
 
 export const TOKEN_KEY = 'paw2_token'
 
+const rawBaseUrl = (import.meta.env.VITE_API_BASE_URL || '/api').trim()
+const baseURL = rawBaseUrl.replace(/\/+$/, '') || '/api'
+
 export const client = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || '/api',
-  timeout: 10000,
+  baseURL,
+  timeout: 20000,
 })
 
 client.interceptors.request.use((config) => {

@@ -5,7 +5,7 @@ import { pesanError } from '../lib/errors'
 import { validateLogin } from '../lib/validation'
 
 export default function LoginPage() {
-  const { user, login } = useAuth()
+  const { user, loading, login } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
   const [form, setForm] = useState({ email: '', password: '' })
@@ -13,27 +13,47 @@ export default function LoginPage() {
   const [error, setError] = useState('')
   const [proses, setProses] = useState(false)
   const flash = location.state?.pesan
+  const tujuan = location.state?.from || '/ternak'
+
+  if (loading) {
+    return (
+      <main className="auth-shell">
+        <p className="state-box" role="status">
+          Memuat sesi...
+        </p>
+      </main>
+    )
+  }
 
   if (user) {
-    return <Navigate to="/ternak" replace />
+    return <Navigate to={tujuan} replace />
   }
 
   const ubah = (event) => {
     const { name, value } = event.target
     setForm((sebelumnya) => ({ ...sebelumnya, [name]: value }))
+    if (errors[name]) {
+      setErrors((sebelumnya) => ({ ...sebelumnya, [name]: undefined }))
+    }
+    if (error) {
+      setError('')
+    }
   }
 
   const kirim = async (event) => {
     event.preventDefault()
     const hasil = validateLogin(form)
     setErrors(hasil)
-    if (Object.keys(hasil).length > 0) return
+    if (Object.keys(hasil).length > 0) {
+      setError('')
+      return
+    }
 
     setError('')
     setProses(true)
     try {
       await login(form.email.trim(), form.password)
-      navigate(location.state?.from || '/ternak', { replace: true })
+      navigate(tujuan, { replace: true })
     } catch (err) {
       setError(pesanError(err))
     } finally {
@@ -44,7 +64,7 @@ export default function LoginPage() {
   return (
     <main className="auth-shell">
       <section className="auth-card">
-        <p className="auth-kicker">PAW II · Topik 26 Peternakan</p>
+        <p className="auth-kicker">PAW II · Topik 26 Peternakan · 2428240094</p>
         <h1 className="auth-title">Masuk</h1>
         <p className="auth-subtitle">
           Masuk untuk mengelola data ternak. Akun admin dapat menghapus data.

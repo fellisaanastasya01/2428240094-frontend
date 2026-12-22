@@ -47,6 +47,9 @@ export function AuthProvider({ children }) {
 
   const login = async (email, password) => {
     const hasil = await masuk({ email, password })
+    if (!hasil?.token || !hasil?.user) {
+      throw new Error('Respons login dari server tidak valid.')
+    }
     localStorage.setItem(TOKEN_KEY, hasil.token)
     setUser(hasil.user)
     return hasil.user
