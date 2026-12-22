@@ -4,7 +4,7 @@ import { defineConfig, loadEnv } from 'vite'
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   const proxyTarget = (
-    env.VITE_PROXY_TARGET || 'https://backend-peternakan.vercel.app'
+    env.VITE_PROXY_TARGET || 'http://localhost:3001'
   ).replace(/\/+$/, '')
   return {
     plugins: [react()],
